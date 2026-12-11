@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Diagnostics to Decisions (D2D)</title>
+<meta name="description" content="Extended version, code and data for the AAAI-27 paper From Diagnostics to Decisions: Calibrating LLM Reasoning Monitors for Deployment.">
+<style>
+  :root { --fg:#1f2328; --muted:#57606a; --link:#0969da; --bg:#ffffff; --line:#d0d7de; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9198a1; --link:#4493f8; --bg:#0d1117; --line:#30363d; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 12px; }
+  .authors { margin: 0; }
+  .affil, .venue { color: var(--muted); margin: 4px 0 0; font-size: .95rem; }
+  .buttons { display:flex; flex-wrap:wrap; gap:10px; margin: 28px 0; }
+  .buttons a { border:1px solid var(--line); border-radius:6px; padding:8px 14px; color:var(--fg); text-decoration:none; font-weight:600; }
+  .buttons a:hover { border-color: var(--link); color: var(--link); }
+  h2 { font-size: 1.1rem; margin: 32px 0 8px; }
+  a { color: var(--link); }
+  pre { background: transparent; border:1px solid var(--line); border-radius:6px; padding:12px; overflow-x:auto; font-size:.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>From Diagnostics to Decisions: Calibrating LLM Reasoning Monitors for Deployment</h1>
+  <p class="authors">Hoda Fakharzadehjahromy<sup>1</sup>, Mohammad Moein<sup>2</sup>, Mattias Tiger<sup>1</sup>, Fredrik Heintz<sup>1</sup></p>
+  <p class="affil"><sup>1</sup>Linköping University, Sweden &nbsp; <sup>2</sup>Aalto University, Finland</p>
+  <p class="venue">AAAI Conference on Artificial Intelligence (AAAI-27)</p>
+
+  <div class="buttons">
+    <a href="d2d_extended.pdf">Extended version (PDF)</a>
+    <a href="d2d_supplement.pdf">Supplement only (PDF)</a>
+    <a href="https://github.com/hodfa840/d2d">Code</a>
+    <a href="https://huggingface.co/datasets/Hodfa71/d2d">Data</a>
+  </div>
+
+  <p>The extended version is the AAAI-27 paper followed by its technical supplement (Sections A&ndash;R), which the
+  main text cites as &ldquo;Supplement&rdquo;.</p>
+
+  <h2>Abstract</h2>
+  <p>Reasoning models often generate hundreds of intermediate steps, making early termination of unpromising reasoning
+  chains increasingly important for reducing inference cost. Existing methods for monitoring LLM reasoning assign scores
+  to individual reasoning steps, but deployment requires deciding whether to continue or terminate an entire reasoning
+  chain. Because incorrect reasoning chains are often longer than correct ones, position-independent stopping policies
+  may inadvertently rely on chain length rather than reasoning quality, a phenomenon we formalize as the Length-Coverage
+  Confound and characterize through the Length-Coverage Barrier. To address this problem, we introduce D2D (Diagnostics
+  to Decisions), a post-hoc calibration framework that converts trajectory diagnostics into deployment-aware stopping
+  decisions without retraining the base LLM or additional calls to it, and D2D-Inv, a position-invariant variant for
+  settings where the length-correctness relationship may shift.</p>
+
+  <h2>Citation</h2>
+<pre>@inproceedings{fakharzadehjahromy2027d2d,
+  title     = {From Diagnostics to Decisions: Calibrating {LLM} Reasoning Monitors for Deployment},
+  author    = {Fakharzadehjahromy, Hoda and Moein, Mohammad and Tiger, Mattias and Heintz, Fredrik},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</pre>
+</main>
+</body>
+</html>
