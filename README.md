@@ -13,7 +13,7 @@ the length-correctness relation may shift. Policies are scored with AbortAdvanta
 minus FPR on correct chains) and Token-Calibrated AA (TCAA), which weights each abort by the fraction of the
 chain it saves.
 
-The supplement is in [`paper/d2d_supplement.pdf`](paper/d2d_supplement.pdf).
+The extended version (paper and supplement in one PDF) is [`paper/d2d_extended.pdf`](paper/d2d_extended.pdf); the supplement alone is [`paper/d2d_supplement.pdf`](paper/d2d_supplement.pdf).
 
 ## Install
 
