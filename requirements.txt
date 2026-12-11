@@ -1,0 +1,17 @@
+# Analysis (tables, figures, ActionabilityBench). CPU is enough except for D2D-Causal (GPU recommended).
+numpy==1.26.4
+scipy==1.15.3
+pandas==2.3.3
+pyarrow>=14
+scikit-learn==1.5.2      # Supplement R (nested CV) reproduces exactly with 1.5.2; see README for 1.9.0
+joblib>=1.3
+matplotlib==3.10.8
+torch>=2.1               # D2D-Causal
+huggingface_hub>=0.26    # dataset download
+
+# Generation / annotation pipeline only (GPU): scripts/pipeline/
+# transformers>=4.47
+# accelerate>=1.2
+# datasets>=3.1
+# vllm>=0.6
+# math-verify            # answer checking for MATH-style benchmarks

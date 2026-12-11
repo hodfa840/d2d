@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Data and results (download the dataset into data/; scripts write to outputs/)
+data/
+outputs/
+*.parquet
+*.npz
+
+# Credentials and local settings
+*token*
+.env
+.netrc
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
