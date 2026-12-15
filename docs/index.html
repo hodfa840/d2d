@@ -20,6 +20,9 @@
   h2 { font-size: 1.1rem; margin: 32px 0 8px; }
   a { color: var(--link); }
   pre { background: transparent; border:1px solid var(--line); border-radius:6px; padding:12px; overflow-x:auto; font-size:.85rem; }
+  figure { margin: 28px 0 8px; }
+  figure img { display:block; width:100%; height:auto; background:#ffffff; border:1px solid var(--line); border-radius:8px; padding:6px; }
+  figcaption { color: var(--muted); font-size: .9rem; margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -39,6 +42,17 @@
   <p>The extended version is the AAAI-27 paper followed by its technical supplement (Sections A&ndash;R), which the
   main text cites as &ldquo;Supplement&rdquo;.</p>
 
+  <figure>
+    <a href="fig1_overview.png" title="Open full size"><img src="fig1_overview.png" width="1969" height="1069"
+         alt="Figure 1 of the paper. (A) A fixed threshold on a monitoring signal falsely aborts a correct chain and fires too late on an incorrect one. (B) On a 23-step wrong chain, the fixed threshold fires at step 20 while D2D aborts at step 5. (C) TCAA of D2D-LogReg is positive in all 16 model-benchmark settings, from +12% to +52%."></a>
+    <figcaption><strong>Figure 1.</strong> <strong>(A)</strong> A single threshold &tau; fails on both chain types: it
+    falsely aborts a correct chain at step&nbsp;3 and triggers too late on an incorrect chain (step&nbsp;<i>T</i>),
+    wasting most computation. <strong>(B)</strong> On a representative wrong chain (23 steps), the fixed threshold fires
+    at step&nbsp;20 while D2D aborts at step&nbsp;5. Early, correct aborts save 49&ndash;62% of generated tokens (mean
+    53%) in 8 settings, with 28.9&ndash;70.2% of questions answered. <strong>(C)</strong> TCAA, a method-comparison
+    diagnostic, of D2D-LogReg across all 16 model-benchmark settings. All values are positive.</figcaption>
+  </figure>
+
   <h2>Abstract</h2>
   <p>Reasoning models often generate hundreds of intermediate steps, making early termination of unpromising reasoning
   chains increasingly important for reducing inference cost. Existing methods for monitoring LLM reasoning assign scores
@@ -48,7 +62,11 @@
   Confound and characterize through the Length-Coverage Barrier. To address this problem, we introduce D2D (Diagnostics
   to Decisions), a post-hoc calibration framework that converts trajectory diagnostics into deployment-aware stopping
   decisions without retraining the base LLM or additional calls to it, and D2D-Inv, a position-invariant variant for
-  settings where the length-correctness relationship may shift.</p>
+  settings where the length-correctness relationship may shift. Across six reasoning models and seven benchmarks, D2D
+  achieves positive Token-Calibrated AbortAdvantage (TCAA) in all 16 settings, outperforms an entropy baseline with an
+  optimal Youden threshold in 15 of 16 settings, and saves 49&ndash;62% of generated tokens (mean 53%) in 8 settings,
+  with 28.9&ndash;70.2% of questions answered. Our results highlight deployment-aware calibration as an important
+  component of effective reasoning monitoring.</p>
 
   <h2>Citation</h2>
 <pre>@inproceedings{fakharzadehjahromy2027d2d,
